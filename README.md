@@ -28,19 +28,32 @@ View experiments: `mlflow ui --backend-store-uri sqlite:///mlflow.db`
 - CI uses synthetic data.
 
 ## Results
-Add your measured test metrics here.
+
+
 {
-  "precision": 0.564625850340136,
-  "recall": 0.8736842105263158,
-  "f1": 0.6859504132231405,
-  "pr_auc": 0.8532153838629766,
-  "roc_auc": 0.9701319900517388,
-  "cost": 1520
+      "precision": 0.564625850340136,
+         "recall": 0.8736842105263158,
+      "f1": 0.6859504132231405,
+      "pr_auc": 0.8532153838629766,
+      "roc_auc": 0.9701319900517388,
+      "cost": 1520
 }
 Top SHAP features: ['V14', 'V12', 'V3', 'V4', 'V10']
 
 (.venv) C:\Users\acer\Downloads\fraud-detection-mlops\fraud-detection-mlops>python gate.py
 PROMOTED to models/production
+
+
+
+On a held-out test set, the Random Forest model caught 83 of 95 frauds (87% recall). About 56% of its alerts were real fraud, with 64 false alarms. It achieved a PR-AUC of 0.85, showing good performance on highly imbalanced data.
+
+Metric	Value	In simple words
+Recall	0.87	Caught 87 of every 100 frauds
+Precision	0.56	About 56 of every 100 alerts were real fraud
+F1	0.69	A balance of precision and recall
+PR-AUC	0.85	How well it balances the two across all thresholds
+ROC-AUC	0.97	How well it ranks fraud above normal payments
+Cost	1520	12 missed frauds × 100, plus 64 false alarms × 5
 
 <img width="764" height="406" alt="image" src="https://github.com/user-attachments/assets/bd56c426-4d9f-4400-8f03-fcb8d7e8b515" />
 
