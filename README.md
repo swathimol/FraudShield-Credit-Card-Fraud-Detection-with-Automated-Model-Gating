@@ -29,3 +29,23 @@ View experiments: `mlflow ui --backend-store-uri sqlite:///mlflow.db`
 
 ## Results
 Add your measured test metrics here.
+{
+  "precision": 0.564625850340136,
+  "recall": 0.8736842105263158,
+  "f1": 0.6859504132231405,
+  "pr_auc": 0.8532153838629766,
+  "roc_auc": 0.9701319900517388,
+  "cost": 1520
+}
+Top SHAP features: ['V14', 'V12', 'V3', 'V4', 'V10']
+
+(.venv) C:\Users\acer\Downloads\fraud-detection-mlops\fraud-detection-mlops>python gate.py
+PROMOTED to models/production
+
+<img width="764" height="406" alt="image" src="https://github.com/user-attachments/assets/bd56c426-4d9f-4400-8f03-fcb8d7e8b515" />
+
+<img width="902" height="245" alt="image" src="https://github.com/user-attachments/assets/5adba31a-551c-40f1-9b5f-1a62db1ec0a7" />
+
+<img width="910" height="373" alt="image" src="https://github.com/user-attachments/assets/e6e22cc3-1d95-4264-8e0c-3ee57036fcb4" />
+<img width="913" height="376" alt="image" src="https://github.com/user-attachments/assets/652e7481-b8e4-4471-a971-e5135a140e38" />
+
