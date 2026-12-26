@@ -1,0 +1,6 @@
+data/*.csv
+models/
+mlflow.db
+mlruns/
+__pycache__/
+.venv/

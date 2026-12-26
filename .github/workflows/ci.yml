@@ -1,0 +1,17 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      # Synthetic data: checks the pipeline works, not real fraud performance
+      - run: python -m src.data --sample
+      - run: python train.py --data data/sample.csv --iter 2
+      - run: python evaluate.py --data data/sample.csv
+      - run: python gate.py --min-pr-auc 0.5 --min-recall 0.5
+      - run: docker build -t fraud-api .
